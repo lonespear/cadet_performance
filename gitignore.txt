@@ -1,0 +1,57 @@
+# R
+.Rhistory
+.RData
+.Rproj.user
+*.Rproj
+.Rapp.history
+*_cache/
+*.utf8.md
+*.knit.md
+.httr-oauth
+*.rds
+
+# Data files (add your actual data files here if they contain sensitive info)
+data/sleep.csv
+data/demog.csv
+*.csv
+
+# LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.xml
+
+# OS
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+# Output (uncomment if you don't want to track figures)
+# figures/
+# *.png
+# *.pdf
+
+# Backup files
+*~
+*.bak
+*.backup
