@@ -9,9 +9,12 @@ library(broom)
 # Create figures directory
 dir.create("figures", showWarnings = FALSE)
 
-# Load data
-sleep <- read_csv("sleep.csv")
-demog <- read_csv('demog.csv')
+# Load data. Defaults to the SYNTHETIC files shipped with this repository; point
+# CADET_DATA_DIR at the restricted study files to reproduce the paper's results.
+data_dir <- Sys.getenv("CADET_DATA_DIR", "data/synthetic")
+cat("Reading data from:", data_dir, "\n")
+sleep <- read_csv(file.path(data_dir, "sleep.csv"))
+demog <- read_csv(file.path(data_dir, "demog.csv"))
 
 # Join datasets
 combined <- sleep %>%
@@ -546,24 +549,6 @@ for(response in response_vars) {
     cat("\nNo features selected by lambda.1se - model is null\n")
     results_list[[response]] <- NULL
   }
-  # Create predictor_names from what was actually used in LASSO
-  predictor_names <- lasso_data %>%
-    select(-id, -all_of(response_vars)) %>%
-    select(where(is.numeric)) %>%
-    names()
-  
-  # Also get actual count from one of your models
-  actual_n_features <- ncol(results_list$term_academic_scr$cv_lasso$glmnet.fit$beta)
-  
-  cat("Predictor names count:", length(predictor_names), "\n")
-  cat("Actual features in LASSO:", actual_n_features, "\n")
-  # This is the ground truth
-  actual_features_in_model <- results_list$term_academic_scr$X_matrix %>% colnames()
-  length(actual_features_in_model)
-  
-  # These should match
-  length(predictor_names)
-  
 }
 
 # ============================================================================

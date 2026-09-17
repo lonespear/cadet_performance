@@ -16,26 +16,31 @@ This repository contains code and manuscript materials for analyzing how physiol
 - **Physical performance** (R² = 0.19): Moderately predicted, primarily by body composition
 - **Military performance** (R² = 0.39): Largely resistant to prediction via physiological metrics, suggesting leadership and character dimensions beyond quantifiable factors
 
+## Data Availability
+
+**No real study data are in this repository.** The study records are human-subjects
+data held by the study team. The repository ships a **fully synthetic** dataset with
+the same column layout so the full pipeline runs end to end; see
+[`data/README.md`](data/README.md) for how it is built and what it can and cannot show.
+
 ## Repository Structure
 
 ```
 .
-├── README.md                          # This file
-├── manuscript.tex                     # LaTeX manuscript source
-├── references.bib                     # Bibliography file
-├── lasso_analysis.R                   # Main analysis script
-├── figures/                           # Generated plots (300 DPI PNG)
-│   ├── cv_lasso_term_*.png           # Cross-validation curves
-│   ├── lasso_path_term_*.png         # Coefficient solution paths
-│   ├── feature_count_term_*.png      # Feature selection vs lambda
-│   ├── ols_coefficients_term_*.png   # OLS coefficient plots
-│   ├── ols_diagnostics_term_*.png    # Model diagnostics (4-panel)
-│   ├── qq_plots_term_*.png           # Normal Q-Q plots
-│   └── residual_hist_term_*.png      # Residual distributions
-├── data/                              # Raw data files (not included)
-│   ├── sleep.csv
-│   └── demog.csv
-└── LICENSE                            # MIT License
+├── README.md
+├── R/
+│   ├── analysis.R            # LASSO selection + OLS refit + diagnostics for all three outcomes
+│   └── make_synthetic.R      # Builds data/synthetic/ from data/schema.csv
+├── tools/
+│   ├── extract_schema.R      # Study team only: aggregate schema from the restricted data
+│   └── check_no_leak.R       # Study team only: proves synthetic rows share nothing with real ones
+├── data/
+│   ├── README.md             # Data availability and synthetic-data method
+│   ├── schema.csv            # Aggregate column summaries (no row-level values)
+│   └── synthetic/            # SYNTHETIC sleep.csv and demog.csv
+├── setup.R                   # Installs required R packages
+├── references.bib
+└── figures/                  # Generated locally by R/analysis.R (not committed)
 ```
 
 ## Requirements
@@ -61,25 +66,18 @@ install.packages(c(
 
 ### Running the Analysis
 
-1. **Prepare your data:**
-   - Place `sleep.csv` and `demog.csv` in the `data/` directory
-   - Data should include 369 continuous predictors and three outcome variables:
-     - `term_academic_scr`
-     - `term_physical_scr`
-     - `term_military_scr`
+```bash
+Rscript setup.R          # install packages
+Rscript R/analysis.R     # runs on data/synthetic/ by default
+```
 
-2. **Run the analysis:**
-   ```r
-   source("lasso_analysis.R")
-   ```
+Figures are written to `figures/` as 300 DPI PNGs. Console output reports feature
+counts, OLS summaries, VIFs, and Shapiro-Wilk tests for each outcome.
 
-3. **Outputs:**
-   - All figures saved to `figures/` directory as 300 DPI PNG files
-   - Console output includes:
-     - Feature counts for each outcome
-     - OLS model summaries
-     - VIF statistics
-     - Shapiro-Wilk normality tests
+On the synthetic data the run is a **recovery test**: the planted predictors
+described in `data/README.md` should be selected and the military model should be
+null. Study team members reproduce the paper's results by pointing
+`CADET_DATA_DIR` at the restricted files.
 
 ### Compiling the Manuscript
 

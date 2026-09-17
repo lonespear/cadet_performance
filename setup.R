@@ -72,7 +72,7 @@ if (success) {
   cat("✓ Setup complete!\n")
   cat("=====================================\n\n")
   cat("All packages installed and loaded successfully.\n")
-  cat("You can now run: source('lasso_analysis.R')\n\n")
+  cat("You can now run: source('R/analysis.R')\n\n")
   
   # Print session info for troubleshooting
   cat("Session information:\n")
@@ -98,7 +98,7 @@ if (!dir.exists("figures")) {
 if (!dir.exists("data")) {
   dir.create("data")
   cat("Created 'data/' directory\n")
-  cat("  → See data/README.md for data requirements\n")
+  cat("  -> See data/README.md for data availability\n")
 }
 
 cat("\n")

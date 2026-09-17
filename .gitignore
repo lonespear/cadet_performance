@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# DATA SAFETY: this repository must never contain real study data.
+# Everything under data/ is ignored except the synthetic files, the aggregate
+# schema, and documentation. Model objects and R history can embed rows too.
+# ---------------------------------------------------------------------------
+*.csv
+*.xlsx
+*.xls
+*.sav
+*.dta
+*.rds
+*.RData
+*.rda
+.Rhistory
+.Rapp.history
+data/*
+!data/README.md
+!data/schema.csv
+!data/synthetic/
+data/synthetic/*
+!data/synthetic/*.csv
+
+# Figures are regenerated locally; residual plots show one point per person
+figures/
+
+# R
+.Rproj.user
+*.Rproj
+*_cache/
+*.utf8.md
+*.knit.md
+.httr-oauth
+
+# LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
+*.bak
