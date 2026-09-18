@@ -133,6 +133,28 @@ $$\mathcal{L}(\beta) = \frac{1}{2n} || y - X\beta||^2 + \lambda||\beta||_1$$
 4. Refit OLS on selected features
 5. Conduct full diagnostic assessment
 
+## Status of the inference
+
+The results below were produced by selecting features with LASSO and then fitting OLS
+to the **same** data. That reuse invalidates the p-values, confidence intervals, and
+R² it reports: run the identical procedure on a pure-noise outcome and it returns
+R² = 0.23 with every coefficient significant at p < 0.02. The military model, whose
+selection step returns nothing at the standard penalty and falls back to the looser
+one, is the most exposed to this.
+
+`R/inference.R` replaces that procedure with three checks that do not reuse the
+selection data:
+
+1. **Sample splitting** - select on half the cadets, fit and test on the other half.
+2. **Cross-validated R²** with selection inside each fold, so the fit is out-of-sample.
+3. **A permutation null** - the same pipeline on shuffled outcomes, showing what this
+   procedure produces from noise alone.
+
+On the synthetic data it behaves as it should: it recovers the planted academic and
+physical predictors with valid intervals, and selects **nothing** for the pure-noise
+outcome. The figures in "Key Results" below have not yet been re-derived this way, and
+should be treated as provisional until they are.
+
 ## Key Results
 
 ### Academic Performance (4 features, R² = 0.27)
