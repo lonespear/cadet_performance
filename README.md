@@ -150,10 +150,17 @@ selection data:
 3. **A permutation null** - the same pipeline on shuffled outcomes, showing what this
    procedure produces from noise alone.
 
-On the synthetic data it behaves as it should: it recovers the planted academic and
-physical predictors with valid intervals, and selects **nothing** for the pure-noise
-outcome. The figures in "Key Results" below have not yet been re-derived this way, and
-should be treated as provisional until they are.
+On the synthetic data (`results/inference_synthetic.csv`) it behaves as it should:
+
+| Outcome | Features selected on the held-out half | Cross-validated R² | Permutation p |
+|---|---|---|---|
+| Academic (planted signal) | 2, both significant | 0.392 | 0.024 |
+| Physical (planted signal) | 1, significant | 0.240 | 0.024 |
+| Military (pure noise) | **0** | **-0.005** | 0.244 |
+
+That last row is the point. The published procedure, run on the same noise, reports
+R² = 0.23 with every coefficient at p < 0.02. The figures in "Key Results" below have
+not yet been re-derived this way and should be treated as provisional until they are.
 
 ## Key Results
 

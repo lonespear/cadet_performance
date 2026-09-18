@@ -19,6 +19,10 @@ data/*
 !data/synthetic/
 data/synthetic/*
 !data/synthetic/*.csv
+# Aggregate outputs of the synthetic recovery test (no study data)
+!results/
+results/*
+!results/inference_synthetic.csv
 
 # Figures are regenerated locally; residual plots show one point per person
 figures/
